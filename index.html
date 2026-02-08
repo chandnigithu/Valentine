@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Quiz 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  border-radius: 22px;
+  padding: 28px;
+  margin-top: 50px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 25px;
+  background: #fff;
+  color: #ff4d6d;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.score {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.quiz-photo {
+  width: 100%;
+  border-radius: 16px;
+  margin: 15px 0;
+}
+
+/* Celebration options */
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.option {
+  background: #fff;
+  color: #ff4d6d;
+  border-radius: 18px;
+  padding: 18px 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.option span {
+  font-size: 24px;
+  display: block;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 6s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <!-- INTRO PAGE -->
+  <div class="card" id="intro">
+    <h2>Dear Rishabh 💖</h2>
+    <p>Please take this very important quiz 😌</p>
+    <button onclick="startQuiz()">Let’s Start 💕</button>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card hidden" id="q1">
+    <h2>How did we meet? 💑</h2>
+    <button onclick="next(1,true)">Fate 💫</button>
+    <button onclick="next(1,false)">Instagram</button>
+    <button onclick="next(1,false)">Family</button>
+    <div class="score" id="s1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card hidden" id="q2">
+    <h2>When did we first see each other? 📅</h2>
+    <button onclick="next(2,true)">June 23, 2018</button>
+    <button onclick="next(2,false)">May 15, 2024</button>
+    <button onclick="next(2,true)">June 24, 2018</button>
+    <button onclick="next(2,false)">June 26, 2018</button>
+    <div class="score" id="s2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card hidden" id="q3">
+    <h2>What was the first gift I gave you? 🎁</h2>
+    <button onclick="next(3,false)">Letter</button>
+    <button onclick="next(3,false)">Bouquet</button>
+    <button onclick="next(3,false)">Hamper</button>
+    <button onclick="next(3,true)">Camera 📷</button>
+    <div class="score" id="s3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card hidden" id="q4">
+    <h2>Where will our next trip be? ✈️</h2>
+    <button onclick="next(4,null)">London</button>
+    <button onclick="next(4,null)">Europe</button>
+    <button onclick="next(4,null)">Oman</button>
+    <button onclick="next(4,null)">Thailand</button>
+    <div class="score" id="s4"></div>
+  </div>
+
+  <!-- Q5 WITH PHOTO -->
+  <div class="card hidden" id="q5">
+    <h2>Where was this photo taken? 📸</h2>
+
+    <!-- INSERT YOUR PHOTO FILE -->
+    <img src="photo.jpg" class="quiz-photo" alt="Our memory">
+
+    <button onclick="next(5,false)">South Africa</button>
+    <button onclick="next(5,true)">Hyderabad</button>
+    <button onclick="next(5,false)">Kolkata</button>
+    <button onclick="next(5,false)">Fiji</button>
+    <div class="score" id="s5"></div>
+  </div>
+
+  <!-- Valentine -->
+  <div class="card hidden" id="q6">
+    <h2>Will you be my Valentine? 🌹</h2>
+    <button onclick="valentineYes()">Yesssss 💖</button>
+    <button onclick="valentineNo()">No 😜</button>
+  </div>
+
+  <!-- Celebration -->
+  <div class="card hidden" id="celebrate">
+    <h2>How do you want to celebrate Valentine’s? 💕</h2>
+    <div class="option-grid">
+      <div class="option" onclick="finalChoice('At home 🏠')"><span>🏠</span>At Home</div>
+      <div class="option" onclick="finalChoice('At cafe ☕')"><span>☕</span>Cafe</div>
+      <div class="option" onclick="finalChoice('Picnic 🧺')"><span>🧺</span>Picnic</div>
+      <div class="option" onclick="finalChoice('Fancy dinner 🍽️')"><span>🍽️</span>Fancy Dinner</div>
+    </div>
+  </div>
+
+  <!-- Final -->
+  <div class="card hidden" id="final">
+    <h2 id="finalText"></h2>
+    <p>Your score: <span id="finalScore"></span> 💖</p>
+  </div>
+
+</div>
+
+<script>
+let score = 0;
+
+function startQuiz() {
+  document.getElementById("bgMusic").play();
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("q1").classList.remove("hidden");
+}
+
+function next(q, correct) {
+  if (correct === true) score++;
+
+  document.getElementById("s" + q).innerText =
+    correct === null ? "Any answer is perfect 💕" :
+    correct ? "Correct 😘" : "Still cute 😄";
+
+  setTimeout(() => {
+    document.getElementById("q" + q).classList.add("hidden");
+    document.getElementById("q" + (q + 1)).classList.remove("hidden");
+  }, 1000);
+}
+
+function valentineYes() {
+  alert("I knew that! See you on our date 💘");
+  document.getElementById("q6").classList.add("hidden");
+  document.getElementById("celebrate").classList.remove("hidden");
+}
+
+function valentineNo() {
+  alert("This is an invalid choice. System has detected you are already my Valentine. 💌");
+}
+
+function finalChoice(choice) {
+  document.getElementById("celebrate").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  document.getElementById("finalText").innerText =
+    "Perfect 😍 " + choice + " it is!";
+  document.getElementById("finalScore").innerText = score + " / 4";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
